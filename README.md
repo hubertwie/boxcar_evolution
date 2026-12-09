@@ -22,4 +22,4 @@ python -m pytest
 
 python -m scripts.demo_one_car
 
-python -m scripts.demo_manual_car
+python -m scripts.demo_our_car
