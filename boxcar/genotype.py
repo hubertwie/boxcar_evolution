@@ -33,7 +33,7 @@ def clamp_genotype(genotype):
         new_genotype.append(new_block)
     return new_genotype
 
-def tournament(pop, fits, rng, k=5):
+def tournament(pop, fits, rng, k=config.K_TOURNAMENT):
     best = None
     for _ in range(k):
         i = rng.randrange(len(pop))
