@@ -21,7 +21,7 @@ TORQUE_SCALE = 2000.0   # max_force silnika = moment_kola * TORQUE_SCALE
 
 # ---------- trasa ----------
 TERRAIN_SEED = 1        # jedna, stala trasa dla wszystkich przebiegow
-TERRAIN_LENGTH = 4000   # px
+TERRAIN_LENGTH = 10000   # px
 TERRAIN_STEP = 25       # co ile px jest punkt terenu
 FLAT_START = 300        # poczatkowy plaski odcinek [px]
 MAX_SLOPE_DEG = 20      # max nachylenie terenu (plan B: zmniejsz do 0 = plaski teren)

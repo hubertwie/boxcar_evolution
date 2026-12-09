@@ -1,4 +1,3 @@
-import random
 import config
 
 GENE_MIN = [config.VERTEX_RADIUS_MIN, 0.0, config.WHEEL_RADIUS_MIN, config.TORQUE_MIN]
