@@ -31,3 +31,11 @@ START_X = 100           # x, w ktorym stawiamy auto
 
 FRICTION = 1.0           # wspolczynnik tarcia terenu (1.0 = normalny, 0.0 = sliski)
 FRICTION_CAR = 0.5       # wspolczynnik tarcia nadwozia (1.0 = normalny, 0.0 = sliski)
+
+#----------- ewolucja -------------
+MUTATION_RATE = 0.15   
+MUTATION_STEP = 0.1
+ELITE_SIZE = 2
+SEED = 8
+POP_SIZE = 10
+EPOCHS = 5
