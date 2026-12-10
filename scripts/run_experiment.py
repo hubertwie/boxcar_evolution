@@ -11,6 +11,7 @@ def run_experiment(seed = config.SEED):
 
     best_fits = []
     avg_fits = []
+    diversities = []
     best_genotypes = []
 
     for epoch in range(config.EPOCHS):
@@ -18,6 +19,9 @@ def run_experiment(seed = config.SEED):
         best_fit = max(fits)
         avg_fit = sum(fits) / len(fits)
         best_genotype = pop[fits.index(best_fit)]
+
+        behaviors = {(round(f / 25) * 25, sum(1 for b in ind if b[1] > 0.5)) for ind, f in zip(pop, fits)}
+        diversities.append(len(behaviors) / len(pop) * 100)
 
         best_fits.append(best_fit)
         avg_fits.append(avg_fit)
@@ -27,8 +31,10 @@ def run_experiment(seed = config.SEED):
         pop = evolve(pop, fits, rng)
 
     data = {
+        "seed": seed,
         "best_fits": best_fits,
         "avg_fits": avg_fits,
+        "diversities": diversities,
         "best_genotypes": best_genotypes,
     }
     with open("results.json", "w") as f:
