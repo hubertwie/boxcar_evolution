@@ -22,9 +22,10 @@ TORQUE_SCALE = 2000.0   # max_force silnika = moment_kola * TORQUE_SCALE
 # ---------- trasa ----------
 TERRAIN_SEED = 1        # jedna, stala trasa dla wszystkich przebiegow
 TERRAIN_LENGTH = 10000   # px
-TERRAIN_STEP = 25       # co ile px jest punkt terenu
+TERRAIN_STEP_MIN = 10   # minimalna odleglosc miedzy punktami terenu
+TERRAIN_STEP_MAX = 50   # maksymalna odleglosc miedzy punktami terenu
 FLAT_START = 300        # poczatkowy plaski odcinek [px]
-MAX_SLOPE_DEG = 20      # max nachylenie terenu (plan B: zmniejsz do 0 = plaski teren)
+MAX_SLOPE_DEG = 45      # max nachylenie terenu (plan B: zmniejsz do 0 = plaski teren)
 GROUND_Y = 200          # wysokosc bazowa terenu
 FINISH_MARGIN = 100     # meta = TERRAIN_LENGTH - FINISH_MARGIN
 START_X = 100           # x, w ktorym stawiamy auto
@@ -37,6 +38,6 @@ K_TOURNAMENT = 2
 MUTATION_RATE = 0.2   
 MUTATION_STEP = 0.2
 ELITE_SIZE = 1
-SEED = 8
+SEED = 2
 POP_SIZE = 100
 EPOCHS = 50

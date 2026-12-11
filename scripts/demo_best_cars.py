@@ -21,7 +21,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 clock = pygame.time.Clock()
 
 
-for i in range(0, len(genotypes)):
+for i in range(0, len(genotypes), 7):
     genotype = genotypes[i]
     print("epoka", i+1, "fitness (headless):", evaluate(genotype, terrain), "meta:", terrain.finish_x)
     pygame.display.set_caption(f"Epoka {i + 1}")
