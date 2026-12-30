@@ -43,4 +43,4 @@ POP_SIZE = 100
 EPOCHS = 50
 
 # ---------- baseline ---------- 
-BASELINE_SEEDS = [2]    # do koncowych badan: range(1, 11)
+SEEDS = range(1, 11)

@@ -29,7 +29,7 @@ def random_search(seed, terrain):
 def main():
     terrain = make_terrain()
     results = []
-    for seed in config.BASELINE_SEEDS:
+    for seed in config.SEEDS:
         results.append(random_search(seed, terrain))
         with open("baseline.json", "w") as f:
             json.dump(results, f, indent=2)

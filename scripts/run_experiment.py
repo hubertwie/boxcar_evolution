@@ -1,4 +1,5 @@
 import json
+import os
 import random
 from boxcar.terrain import make_terrain
 import config
@@ -27,7 +28,7 @@ def run_experiment(seed = config.SEED):
         avg_fits.append(avg_fit)
         best_genotypes.append([block[:] for block in best_genotype])
 
-        print(f"Epoka {epoch + 1}/{config.EPOCHS} | Najlepszy: {best_fit:.2f} | Średnia: {avg_fit:.2f}")
+        print(f"Seed {seed} | Epoka {epoch + 1}/{config.EPOCHS} | Najlepszy: {best_fit:.2f} | Średnia: {avg_fit:.2f}")
         pop = evolve(pop, fits, rng)
 
     data = {
@@ -37,12 +38,20 @@ def run_experiment(seed = config.SEED):
         "diversities": diversities,
         "best_genotypes": best_genotypes,
     }
-    with open("results.json", "w") as f:
-        json.dump(data, f, indent=2)
-    return
+    return data
 
 def main():
-    run_experiment() 
+    os.makedirs("results", exist_ok=True)
+    file_name = f"results/evo_k{config.K_TOURNAMENT}_m{config.MUTATION_RATE}.json"
+    results = []
+    for seed in config.SEEDS:
+        data = run_experiment(seed)
+        results.append(data)
+        with open(file_name, "w") as f:
+            json.dump(results, f, indent=2)
+        if seed == config.SEED:
+            with open("results.json", "w") as f:
+                json.dump(data, f, indent=2)
 
 if __name__ == "__main__":
     main()

@@ -37,3 +37,5 @@ python -m scripts.demo_best_cars
 python -m scripts.plot_results
 
 python -m scripts.run_experiment
+
+python -m scripts.plot_seeds
