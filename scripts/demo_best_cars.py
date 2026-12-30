@@ -10,7 +10,8 @@ import json
 with open("results.json", "r", encoding="utf-8") as plik:
   dane = json.load(plik)
 
-WIDTH, HEIGHT = 900, 500
+WIDTH, HEIGHT = 1200, 700
+SKIP = round(5 / config.DT)
 
 rng = random.Random(0)
 genotypes = dane["best_genotypes"]
@@ -28,16 +29,28 @@ for i in range(0, len(genotypes), 7):
     space, body = build_world(genotype, terrain)
 
     running = True
+    frame = 0
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_LEFT:
+                    frame = max(0, frame - SKIP)
+                    space, body = build_world(genotype, terrain)
+                    for _ in range(frame):
+                        space.step(config.DT)
+                if event.key == pygame.K_RIGHT:
+                    for _ in range(SKIP):
+                        space.step(config.DT)
+                    frame += SKIP
 
         space.step(config.DT)
+        frame += 1
         cam_x = body.position.x - WIDTH // 3
 
         def to_screen(p):
-            return (p[0] - cam_x, HEIGHT - p[1] + 100)
+            return (p[0] - cam_x, HEIGHT - p[1])
 
         screen.fill((255, 255, 255))
 
