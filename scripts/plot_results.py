@@ -16,6 +16,12 @@ def main():
 
     ax1.plot(epochs, best_fits, label="Najlepszy osobnik", linewidth=2)
     ax1.plot(epochs, avg_fits, label="Średnia populacji", linestyle="--")
+    with open("baseline.json", "r") as f:
+        baseline = json.load(f)
+    for run in baseline:
+        if run["seed"] == seed:
+            fits = run["best_fits"]
+            ax1.plot(range(1, len(fits) + 1), fits, label="Losowe szukanie", linestyle=":")
     ax1.set_title(f"Postęp ewolucji pojazdu (seed = {seed})")
     ax1.set_ylabel("Fitness")
     ax1.legend()

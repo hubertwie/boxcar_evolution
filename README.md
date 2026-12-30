@@ -34,6 +34,6 @@ python -m scripts.demo_our_car
 
 python -m scripts.demo_best_cars
 
-python3 -m scripts.plot_results
+python -m scripts.plot_results
 
-python3 -m scripts.run_experiment
+python -m scripts.run_experiment

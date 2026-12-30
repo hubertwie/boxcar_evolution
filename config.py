@@ -4,7 +4,7 @@ GENES_PER_BLOCK = 4     # [promien_wierzcholka, obecnosc_kola, promien_kola, mom
 VERTEX_RADIUS_MIN = 15.0
 VERTEX_RADIUS_MAX = 50.0
 WHEEL_RADIUS_MIN = 5.0
-WHEEL_RADIUS_MAX = 40.0
+WHEEL_RADIUS_MAX = 25.0
 TORQUE_MIN = 0.0
 TORQUE_MAX = 100.0
 WHEEL_PRESENT_THRESHOLD = 0.5   # obecnosc_kola > 0.5 -> kolo istnieje
@@ -25,7 +25,7 @@ TERRAIN_LENGTH = 10000   # px
 TERRAIN_STEP_MIN = 10   # minimalna odleglosc miedzy punktami terenu
 TERRAIN_STEP_MAX = 50   # maksymalna odleglosc miedzy punktami terenu
 FLAT_START = 300        # poczatkowy plaski odcinek [px]
-MAX_SLOPE_DEG = 45      # max nachylenie terenu (plan B: zmniejsz do 0 = plaski teren)
+MAX_SLOPE_DEG = 55      # max nachylenie terenu (plan B: zmniejsz do 0 = plaski teren)
 GROUND_Y = 200          # wysokosc bazowa terenu
 FINISH_MARGIN = 100     # meta = TERRAIN_LENGTH - FINISH_MARGIN
 START_X = 100           # x, w ktorym stawiamy auto
@@ -41,3 +41,6 @@ ELITE_SIZE = 1
 SEED = 2
 POP_SIZE = 100
 EPOCHS = 50
+
+# ---------- baseline ---------- 
+BASELINE_SEEDS = [2]    # do koncowych badan: range(1, 11)
