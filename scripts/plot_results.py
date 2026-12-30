@@ -1,5 +1,6 @@
 import json
 import matplotlib.pyplot as plt
+import config
 
 
 def main():
@@ -16,7 +17,7 @@ def main():
 
     ax1.plot(epochs, best_fits, label="Najlepszy osobnik", linewidth=2)
     ax1.plot(epochs, avg_fits, label="Średnia populacji", linestyle="--")
-    with open("baseline.json", "r") as f:
+    with open(f"results/baseline_v{config.N_VERTICES}.json", "r") as f:
         baseline = json.load(f)
     for run in baseline:
         if run["seed"] == seed:

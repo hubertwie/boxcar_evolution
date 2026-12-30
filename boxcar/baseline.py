@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import config
 from boxcar.genotype import random_genotype
@@ -28,11 +29,14 @@ def random_search(seed, terrain):
 
 def main():
     terrain = make_terrain()
-    results = []
-    for seed in config.SEEDS:
-        results.append(random_search(seed, terrain))
-        with open("baseline.json", "w") as f:
-            json.dump(results, f, indent=2)
+    os.makedirs("results", exist_ok=True)
+    for v in config.VERTICES_LIST:
+        config.N_VERTICES = v
+        results = []
+        for seed in config.SEEDS:
+            results.append(random_search(seed, terrain))
+            with open(f"results/baseline_v{v}.json", "w") as f:
+                json.dump(results, f, indent=2)
 
 
 if __name__ == "__main__":

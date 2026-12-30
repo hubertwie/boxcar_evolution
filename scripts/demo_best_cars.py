@@ -7,7 +7,7 @@ from boxcar.terrain import make_terrain
 from boxcar.physics import build_world, evaluate
 import json
 
-with open("results/evo_k2_m0.2.json", "r", encoding="utf-8") as plik:
+with open("results/evo_v12_k2_m0.1.json", "r", encoding="utf-8") as plik:
   dane = json.load(plik)[2]
 
 WIDTH, HEIGHT = 1200, 700

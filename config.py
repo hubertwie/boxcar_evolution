@@ -34,8 +34,8 @@ FRICTION = 1.0           # wspolczynnik tarcia terenu (1.0 = normalny, 0.0 = sli
 FRICTION_CAR = 0.5       # wspolczynnik tarcia nadwozia (1.0 = normalny, 0.0 = sliski)
 
 #----------- ewolucja -------------
-K_TOURNAMENT = 2
-MUTATION_RATE = 0.2   
+K_TOURNAMENT = 7
+MUTATION_RATE = 0.05 
 MUTATION_STEP = 0.2
 ELITE_SIZE = 1
 SEED = 2
@@ -44,3 +44,9 @@ EPOCHS = 50
 
 # ---------- baseline ---------- 
 SEEDS = range(1, 11)
+
+
+# ---------- eksperymenty ----------
+VERTICES_LIST = [8, 12]
+K_LIST = [2, 7]
+MUTATION_RATE_LIST = [0.05, 0.1, 0.2]

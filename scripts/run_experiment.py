@@ -40,18 +40,29 @@ def run_experiment(seed = config.SEED):
     }
     return data
 
-def main():
-    os.makedirs("results", exist_ok=True)
-    file_name = f"results/evo_k{config.K_TOURNAMENT}_m{config.MUTATION_RATE}.json"
+def run_variant(v, k, m, save_main):
+    config.N_VERTICES = v
+    config.K_TOURNAMENT = k
+    config.MUTATION_RATE = m
+    print(f"--- wierzcholki = {v}, k = {k}, mutacja = {m} ---")
+
     results = []
     for seed in config.SEEDS:
         data = run_experiment(seed)
         results.append(data)
-        with open(file_name, "w") as f:
+        with open(f"results/evo_v{v}_k{k}_m{m}.json", "w") as f:
             json.dump(results, f, indent=2)
-        if seed == config.SEED:
+        if save_main and seed == config.SEED:
             with open("results.json", "w") as f:
                 json.dump(data, f, indent=2)
+
+def main():
+    os.makedirs("results", exist_ok=True)
+    main_variant = (config.N_VERTICES, config.K_TOURNAMENT, config.MUTATION_RATE)
+    for v in config.VERTICES_LIST:
+        for k in config.K_LIST:
+            for m in config.MUTATION_RATE_LIST:
+                run_variant(v, k, m, (v, k, m) == main_variant)
 
 if __name__ == "__main__":
     main()

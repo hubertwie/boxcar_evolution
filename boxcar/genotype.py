@@ -65,8 +65,8 @@ def evolve(pop, fits, rng):
     new_pop = [ind for ind, fit in ranked[:config.ELITE_SIZE]]
 
     while len(new_pop)<len(pop):
-        p1= tournament(pop, fits, rng)
-        p2 = tournament(pop, fits, rng)
+        p1= tournament(pop, fits, rng, config.K_TOURNAMENT)
+        p2 = tournament(pop, fits, rng, config.K_TOURNAMENT)
         child = crossover(p1, p2, rng)
         mutated = mutation(child, rng)
         new_pop.append(mutated)
