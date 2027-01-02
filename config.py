@@ -50,3 +50,7 @@ SEEDS = range(1, 11)
 VERTICES_LIST = [8, 12]
 K_LIST = [2, 7]
 MUTATION_RATE_LIST = [0.05, 0.1, 0.2]
+
+# ---------- poprawki fizyki po bugu ----------
+SUBSTEPS = 4          # na ile mniejszych krokow dzielimy jedna klatke
+MAX_SPEED = 2000.0    # szybsze auto = blad fizyki, konczymy symulacje

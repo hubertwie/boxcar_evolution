@@ -4,7 +4,7 @@ import pymunk
 import config
 from boxcar.genotype import random_genotype
 from boxcar.terrain import make_terrain
-from boxcar.physics import build_world, evaluate
+from boxcar.physics import build_world, evaluate, step_world
 
 WIDTH, HEIGHT = 1200, 700
 SKIP = round(5 / config.DT)
@@ -31,13 +31,13 @@ while running:
                 frame = max(0, frame - SKIP)
                 space, body = build_world(genotype, terrain)
                 for _ in range(frame):
-                    space.step(config.DT)
+                    step_world(space)
             if event.key == pygame.K_RIGHT:
                 for _ in range(SKIP):
-                    space.step(config.DT)
+                    step_world(space)
                 frame += SKIP
 
-    space.step(config.DT)
+    step_world(space)
     frame += 1
     cam_x = body.position.x - WIDTH // 3
 

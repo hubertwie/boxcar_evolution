@@ -68,13 +68,20 @@ def build_car(space, genotype):
     return body
 
 
+def step_world(space):
+    for _ in range(config.SUBSTEPS):
+        space.step(config.DT / config.SUBSTEPS)
+
+
 def evaluate(genotype, terrain):
     space, body = build_world(genotype, terrain)
 
     n_steps = int(config.SIM_TIME / config.DT)
     best_x = body.position.x
     for step in range(n_steps):
-        space.step(config.DT)
+        step_world(space)
+        if body.velocity.length > config.MAX_SPEED:
+            break
         if body.position.x > best_x:
             best_x = body.position.x
         if best_x >= terrain.finish_x:

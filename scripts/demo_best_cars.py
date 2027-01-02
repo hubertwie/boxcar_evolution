@@ -4,11 +4,11 @@ import pymunk
 import config
 from boxcar.genotype import random_genotype
 from boxcar.terrain import make_terrain
-from boxcar.physics import build_world, evaluate
+from boxcar.physics import build_world, evaluate, step_world
 import json
 
-with open("results/evo_v12_k2_m0.1.json", "r", encoding="utf-8") as plik:
-  dane = json.load(plik)[2]
+with open("results/evo_v8_k7_m0.2.json", "r", encoding="utf-8") as plik:
+  dane = json.load(plik)[0]
 
 WIDTH, HEIGHT = 1200, 700
 SKIP = round(5 / config.DT)
@@ -39,13 +39,13 @@ for i in range(0, len(genotypes), 7):
                     frame = max(0, frame - SKIP)
                     space, body = build_world(genotype, terrain)
                     for _ in range(frame):
-                        space.step(config.DT)
+                        step_world(space)
                 if event.key == pygame.K_RIGHT:
                     for _ in range(SKIP):
-                        space.step(config.DT)
+                        step_world(space)
                     frame += SKIP
 
-        space.step(config.DT)
+        step_world(space)
         frame += 1
         cam_x = body.position.x - WIDTH // 3
 
